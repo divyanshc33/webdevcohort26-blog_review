@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC | Freelancing Services — Divyansh Chouhan</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            void: '#0a0a0c',
+            surface: '#141419',
+            accent: '#3b82f6',
+          },
+          boxShadow: {
+            glow: '0 0 30px -5px rgba(59, 130, 246, 0.35)',
+            card: '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0a0c;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.1), transparent 35%);
+      background-attachment: fixed;
+    }
+
+    .glass-nav {
+      background: rgba(10, 10, 12, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 25, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(59, 130, 246, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .view-section {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hide scrollbar cleanly for filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Sticky Glassmorphic Top Navbar -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button
+        onclick="switchView('home')"
+        class="flex items-center gap-3 text-left group focus:outline-none"
+        aria-label="Go to Home"
+      >
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-sm text-white shadow-glow group-hover:scale-105 transition-transform">
+          DC
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-semibold tracking-tight text-white leading-none">DC | Freelancing Services</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5 leading-none">dcworld.online</p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.06]" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="switchView('home')" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          Home
+        </button>
+        <button data-nav="blog" onclick="switchView('blog')" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          Blog
+        </button>
+        <button data-nav="contact" onclick="switchView('contact')" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="openLoginModal()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all shadow-glow"
+        >
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Login</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-xl bg-white/[0.05] border border-white/[0.08] text-zinc-300 hover:text-white"
+          aria-label="Toggle Menu"
+        >
+          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.06] bg-[#0a0a0c]/95 px-4 py-3 space-y-1">
+      <button data-nav="home" onclick="switchView('home'); toggleMobileMenu(false)" class="nav-tab-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all">
+        Home
+      </button>
+      <button data-nav="blog" onclick="switchView('blog'); toggleMobileMenu(false)" class="nav-tab-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all">
+        Blog
+      </button>
+      <button data-nav="contact" onclick="switchView('contact'); toggleMobileMenu(false)" class="nav-tab-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all">
+        Contact
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view-section space-y-20">
+      <!-- Hero Section -->
+      <div class="relative py-6 sm:py-12 flex flex-col items-center text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+          Available for Freelance Engineering & Technical Writing
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.12]">
+          Building clean web systems &amp;
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-sky-400">
+            demystifying how the web works.
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+          I'm <span class="text-zinc-200 font-medium">Divyansh Chouhan</span> (<span class="text-blue-400 font-mono text-sm">divyanshc33</span>) — founder of
+          <strong class="text-zinc-200 font-medium">DC | Freelancing Services</strong>. Focused on full-stack web development, hands-on engineering, and clear technical deep dives.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <button
+            onclick="switchView('blog')"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm shadow-glow transition-all active:scale-95"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            Explore Articles
+          </button>
+          <button
+            onclick="switchView('contact')"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface hover:bg-white/[0.08] border border-white/[0.1] text-zinc-200 font-medium text-sm transition-all active:scale-95"
+          >
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            Get in Touch
+          </button>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl">
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <p class="text-2xl font-bold text-white">13</p>
+            <p class="text-xs text-zinc-400 mt-1">Published Guides</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <p class="text-2xl font-bold text-white">3+</p>
+            <p class="text-xs text-zinc-400 mt-1">Core Tech Tracks</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <p class="text-2xl font-bold text-white">100%</p>
+            <p class="text-xs text-zinc-400 mt-1">Hands-On Code</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <p class="text-2xl font-bold text-blue-400">Open</p>
+            <p class="text-xs text-zinc-400 mt-1">For Collaborations</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Showcase: Projects & Assignments -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Selected Work &amp; Practice</h2>
+            <p class="text-sm text-zinc-400 mt-1">Switch between featured freelancing projects and web dev cohort assignments.</p>
+          </div>
+          <!-- Segmented Switcher -->
+          <div class="inline-flex p-1 rounded-xl bg-surface border border-white/[0.08] self-start sm:self-auto">
+            <button
+              id="tab-projects"
+              onclick="switchShowcase('projects')"
+              class="px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2"
+            >
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Projects
+            </button>
+            <button
+              id="tab-assignments"
+              onclick="switchShowcase('assignments')"
+              class="px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2"
+            >
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+              Assignments
+            </button>
+          </div>
+        </div>
+
+        <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Featured Blogs Preview -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Featured Blogs</h2>
+            <p class="text-sm text-zinc-400 mt-1">Highlights from the Hashnode engineering series on Git, networking, and web fundamentals.</p>
+          </div>
+          <button
+            onclick="switchView('blog')"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors self-start sm:self-auto"
+          >
+            View All 13 Blogs
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="featured-blogs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOG VIEW ==================== -->
+    <section id="view-blog" class="view-section hidden space-y-8">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium">
+          <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+          Hashnode Archive
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Engineering Blog</h1>
+        <p class="text-zinc-400 max-w-2xl text-sm sm:text-base">
+          All 13 technical articles covering Git internals, networking protocols, DNS resolution, and core web fundamentals.
+        </p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+        <!-- Search Input -->
+        <div class="relative w-full lg:max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="blog-search"
+            type="text"
+            placeholder="Search articles by title or topic..."
+            oninput="renderBlogs()"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-void/80 border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+          />
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <button data-cat="All" onclick="setCategory('All')" class="cat-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium transition-all">
+            All (13)
+          </button>
+          <button data-cat="Git & Version Control" onclick="setCategory('Git & Version Control')" class="cat-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium transition-all">
+            Git &amp; Version Control
+          </button>
+          <button data-cat="Networking & DNS" onclick="setCategory('Networking & DNS')" class="cat-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium transition-all">
+            Networking &amp; DNS
+          </button>
+          <button data-cat="Web Fundamentals" onclick="setCategory('Web Fundamentals')" class="cat-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium transition-all">
+            Web Fundamentals
+          </button>
+        </div>
+      </div>
+
+      <!-- Blog Results Counter -->
+      <div class="flex items-center justify-between text-xs text-zinc-400 px-1">
+        <p id="blog-count">Showing 13 articles</p>
+        <button onclick="resetBlogFilters()" id="clear-filters-btn" class="hidden text-blue-400 hover:text-blue-300 font-medium">
+          Reset filters
+        </button>
+      </div>
+
+      <!-- Blog Grid -->
+      <div id="all-blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="blog-empty-state" class="hidden glass-card rounded-2xl p-12 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-white/[0.05] flex items-center justify-center mx-auto mb-4 text-zinc-400">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-white">No articles found</h3>
+        <p class="text-sm text-zinc-400 mt-1">Try adjusting your search keywords or switching categories.</p>
+        <button onclick="resetBlogFilters()" class="mt-5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-all">
+          Show all articles
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT VIEW ==================== -->
+    <section id="view-contact" class="view-section hidden max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <!-- Left Info Panel -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-medium">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+              Let's Connect
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Get in Touch</h1>
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Have a project idea, freelance inquiry, or feedback on a blog post? Drop a message and I'll get back to you promptly.
+            </p>
+          </div>
+
+          <!-- Direct Social Links -->
+          <div class="space-y-3 pt-2">
+            <a
+              href="https://divyanshc33.hashnode.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card rounded-2xl p-4 flex items-center justify-between group"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">Hashnode Blog</p>
+                  <p class="text-xs text-zinc-400">divyanshc33.hashnode.dev</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-blue-400 transition-colors"></i>
+            </a>
+
+            <a
+              href="https://github.com/divyanshc33"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card rounded-2xl p-4 flex items-center justify-between group"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.06] text-zinc-200 flex items-center justify-center">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">GitHub</p>
+                  <p class="text-xs text-zinc-400">github.com/divyanshc33</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="lg:col-span-3">
+          <form onsubmit="handleContactSubmit(event)" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-1.5">
+                <label for="contact-name" class="block text-xs font-medium text-zinc-300">Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                />
+              </div>
+              <div class="space-y-1.5">
+                <label for="contact-email" class="block text-xs font-medium text-zinc-300">Email</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="contact-message" class="block text-xs font-medium text-zinc-300">Message</label>
+              <textarea
+                id="contact-message"
+                rows="5"
+                required
+                placeholder="Tell me about your project, timeline, or question..."
+                class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm shadow-glow transition-all active:scale-[0.98]"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-white/[0.06] bg-void/60 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-xs text-white">
+          DC
+        </div>
+        <p class="text-xs text-zinc-400">
+          &copy; <span id="footer-year"></span> DC | Freelancing Services — Divyansh Chouhan
+        </p>
+      </div>
+      <div class="flex items-center gap-6 text-xs text-zinc-400">
+        <button onclick="switchView('home')" class="hover:text-white transition-colors">Home</button>
+        <button onclick="switchView('blog')" class="hover:text-white transition-colors">Blog</button>
+        <button onclick="switchView('contact')" class="hover:text-white transition-colors">Contact</button>
+        <a href="https://github.com/divyanshc33" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://divyanshc33.hashnode.dev" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Hashnode</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal Preview -->
+  <div id="login-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 sm:p-8 relative shadow-2xl border border-white/[0.12]">
+      <button
+        onclick="closeLoginModal()"
+        class="absolute top-4 right-4 p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all"
+        aria-label="Close modal"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-sm text-white shadow-glow">
+          DC
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white leading-tight">Client &amp; Admin Portal</h2>
+          <p class="text-xs text-zinc-400">Sign in to access project dashboards (Preview)</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="login-email" class="block text-xs font-medium text-zinc-300">Email address</label>
+          <input
+            id="login-email"
+            type="email"
+            required
+            placeholder="name@dcworld.online"
+            class="w-full px-4 py-2.5 rounded-xl bg-void/90 border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+          />
+        </div>
+        <div class="space-y-1.5">
+          <label for="login-password" class="block text-xs font-medium text-zinc-300">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl bg-void/90 border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full mt-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm shadow-glow transition-all active:scale-[0.98]"
+        >
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-[110] hidden items-center gap-3 px-4 py-3 rounded-xl bg-surface border border-blue-500/40 text-sm text-white shadow-glow"
+  >
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-400 shrink-0"></i>
+    <span id="toast-message">Action completed successfully!</span>
+  </div>
+
+  <script>
+    // ===== DATA: ALL 13 HASHNODE BLOG POSTS =====
+    const BLOG_POSTS = [
+      {
+        title: "Git for Beginners: Basics and Essential Commands",
+        url: "https://divyanshc33.hashnode.dev/git-for-beginners-basics-and-essential-commands",
+        category: "Git & Version Control",
+        featured: true,
+        summary: "A practical walkthrough of initializing repositories, staging changes, committing history, and branching workflows."
+      },
+      {
+        title: "Getting Started with cURL",
+        url: "https://divyanshc33.hashnode.dev/getting-started-with-curl",
+        category: "Networking & DNS",
+        featured: true,
+        summary: "Learn how to inspect HTTP responses, test REST APIs, and debug network requests straight from your terminal."
+      },
+      {
+        title: "How DNS Resolution Works",
+        url: "https://divyanshc33.hashnode.dev/how-dns-revolution-works",
+        category: "Networking & DNS",
+        featured: true,
+        summary: "Trace the step-by-step journey of a domain lookup from your browser cache to authoritative nameservers."
+      },
+      {
+        title: "Inside Git: How It Works and the Role of the .git Folder",
+        url: "https://divyanshc33.hashnode.dev/inside-git-how-it-works-and-the-role-of-the-git-folder",
+        category: "Git & Version Control",
+        featured: true,
+        summary: "Peek under the hood at blobs, trees, commits, and HEAD inside Git's hidden object database."
+      },
+      {
+        title: "Understanding Network Devices",
+        url: "https://divyanshc33.hashnode.dev/understanding-network-devices",
+        category: "Networking & DNS",
+        featured: false,
+        summary: "Explore how routers, switches, hubs, and modems collaborate to move packets across local and global networks."
+      },
+      {
+        title: "Why Version Control Exists: The Pendrive Problem",
+        url: "https://divyanshc33.hashnode.dev/why-version-control-exists-the-pendrive-problem",
+        category: "Git & Version Control",
+        featured: false,
+        summary: "From final_final_v2.zip chaos to distributed version control systems that scale across engineering teams."
+      },
+      {
+        title: "TCP vs UDP: When to Use What and How TCP Relates to HTTP",
+        url: "https://divyanshc33.hashnode.dev/tcp-vs-udp-when-to-use-what-and-how-tcp-relates-to-http",
+        category: "Networking & DNS",
+        featured: false,
+        summary: "Compare reliability vs. speed at the transport layer and understand why web traffic depends on TCP."
+      },
+      {
+        title: "TCP Working: 3-Way Handshake and Reliable Communication",
+        url: "https://divyanshc33.hashnode.dev/tcp-working-3-way-handshake-and-reliable-communication",
+        category: "Networking & DNS",
+        featured: false,
+        summary: "Break down SYN, SYN-ACK, and ACK packets plus how acknowledgments guarantee ordered delivery."
+      },
+      {
+        title: "CSS Selectors 101: Targeting Elements with Precision",
+        url: "https://divyanshc33.hashnode.dev/css-selectors-101-targeting-elements-with-precision",
+        category: "Web Fundamentals",
+        featured: false,
+        summary: "Master class, ID, attribute, pseudo-class, and combinator selectors to write cleaner stylesheets."
+      },
+      {
+        title: "Understanding HTML Tags and Elements",
+        url: "https://divyanshc33.hashnode.dev/understanding-html-tags-and-elements",
+        category: "Web Fundamentals",
+        featured: false,
+        summary: "Build solid semantic document structure by understanding opening/closing tags, nesting, and attributes."
+      },
+      {
+        title: "How a Browser Works: A Beginner-Friendly Guide to Browser Internals",
+        url: "https://divyanshc33.hashnode.dev/how-a-browser-works-a-beginner-friendly-guide-to-browser-internals",
+        category: "Web Fundamentals",
+        featured: false,
+        summary: "Follow the critical rendering path from DOM and CSSOM construction to layout, paint, and compositing."
+      },
+      {
+        title: "Emmet for HTML: A Beginner's Guide to Writing Fast",
+        url: "https://divyanshc33.hashnode.dev/emmet-for-html-a-beginners-guide-to-writing-fast",
+        category: "Web Fundamentals",
+        featured: false,
+        summary: "Speed up your markup workflow with shorthand abbreviations, multipliers, and nested Emmet expressions."
+      },
+      {
+        title: "DNS Record Types",
+        url: "https://divyanshc33.hashnode.dev/dns-record-types",
+        category: "Networking & DNS",
+        featured: false,
+        summary: "A quick reference covering A, AAAA, CNAME, MX, TXT, and NS records and where each one is used."
+      }
+    ];
+
+    // ===== DATA: PROJECTS & ASSIGNMENTS SHOWCASE =====
+    const SHOWCASE_DATA = {
+      projects: [
+        {
+          tag: "Full-Stack Web",
+          title: "DC | Freelancing Services Platform",
+          desc: "Modernized dark-mode portfolio and technical blog hub unifying freelance services with Hashnode publishing.",
+          tech: ["Tailwind CSS", "Responsive UI", "SPA Routing"],
+          icon: "globe"
+        },
+        {
+          tag: "Developer Tooling",
+          title: "API Request & cURL Playground",
+          desc: "Interactive client concept inspired by terminal debugging workflows for inspecting headers and status codes.",
+          tech: ["JavaScript", "REST APIs", "JSON"],
+          icon: "terminal"
+        },
+        {
+          tag: "Performance",
+          title: "Semantic Blog Archive Engine",
+          desc: "Instant client-side filtering and category indexing across technical deep dives with zero page reloads.",
+          tech: ["HTML5", "State Management", "Accessibility"],
+          icon: "zap"
+        }
+      ],
+      assignments: [
+        {
+          tag: "WebDev Cohort '26",
+          title: "Blog Review & Redesign Sprint",
+          desc: "Refactored the original multi-page static blog layout into a cohesive, high-contrast dark-mode experience.",
+          tech: ["HTML", "CSS", "UI Polish"],
+          icon: "layout"
+        },
+        {
+          tag: "Networking Lab",
+          title: "DNS & TCP Packet Walkthroughs",
+          desc: "Hands-on cohort notes documenting 3-way handshakes, DNS record lookups, and browser internals.",
+          tech: ["DNS", "TCP/UDP", "HTTP"],
+          icon: "network"
+        },
+        {
+          tag: "Git Mastery",
+          title: ".git Internals Exploration",
+          desc: "Practical exercises analyzing commits, staging areas, and repository structure from the command line.",
+          tech: ["Git", "CLI", "Version Control"],
+          icon: "git-branch"
+        }
+      ]
+    };
+
+    const CATEGORY_STYLES = {
+      "Git & Version Control": "bg-amber-500/10 text-amber-300 border-amber-500/25",
+      "Networking & DNS": "bg-blue-500/10 text-blue-300 border-blue-500/25",
+      "Web Fundamentals": "bg-emerald-500/10 text-emerald-300 border-emerald-500/25"
+    };
+
+    let activeCategory = "All";
+    let activeShowcase = "projects";
+
+    // ===== VIEW NAVIGATION =====
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop & Mobile Nav Tabs
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === viewName;
+        btn.className = isActive
+          ? 'nav-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all bg-blue-600/20 text-blue-300 border border-blue-500/30'
+          : 'nav-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all text-zinc-400 hover:text-white border border-transparent';
+      });
+
+      document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === viewName;
+        btn.className = isActive
+          ? 'nav-tab-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all bg-blue-600/15 text-blue-300'
+          : 'nav-tab-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-zinc-400 hover:text-white hover:bg-white/[0.04]';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldShow);
+      icon.setAttribute('data-lucide', shouldShow ? 'x' : 'menu');
+      lucide.createIcons();
+    }
+
+    // ===== SHOWCASE SWITCHER (HOME) =====
+    function switchShowcase(type) {
+      activeShowcase = type;
+      const projBtn = document.getElementById('tab-projects');
+      const assignBtn = document.getElementById('tab-assignments');
+
+      projBtn.className = type === 'projects'
+        ? 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 bg-blue-600 text-white shadow-glow'
+        : 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-zinc-400 hover:text-white';
+
+      assignBtn.className = type === 'assignments'
+        ? 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 bg-blue-600 text-white shadow-glow'
+        : 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-zinc-400 hover:text-white';
+
+      const grid = document.getElementById('showcase-grid');
+      grid.innerHTML = SHOWCASE_DATA[type].map((item) => `
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center">
+                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/[0.05] text-zinc-300 border border-white/[0.08]">
+                ${item.tag}
+              </span>
+            </div>
+            <h3 class="text-lg font-semibold text-white">${item.title}</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            ${item.tech.map((t) => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-void/70 text-zinc-300 border border-white/[0.06]">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // ===== FEATURED BLOGS (HOME) =====
+    function renderFeaturedBlogs() {
+      const grid = document.getElementById('featured-blogs-grid');
+      const featured = BLOG_POSTS.filter((p) => p.featured).slice(0, 4);
+      grid.innerHTML = featured.map((post) => buildBlogCardHTML(post)).join('');
+      lucide.createIcons();
+    }
+
+    // ===== BLOG VIEW RENDERING & FILTERING =====
+    function buildBlogCardHTML(post) {
+      const badgeClass = CATEGORY_STYLES[post.category] || 'bg-zinc-500/10 text-zinc-300 border-zinc-500/20';
+      return `
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium border ${badgeClass}">
+                ${post.category}
+              </span>
+              <span class="text-[11px] text-zinc-500 font-mono">Hashnode</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold text-white leading-snug">
+              ${post.title}
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              ${post.summary}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+            <a
+              href="${post.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors group"
+            >
+              Read Article
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        const isActive = btn.getAttribute('data-cat') === category;
+        btn.className = isActive
+          ? 'cat-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium transition-all bg-blue-600 text-white shadow-glow'
+          : 'cat-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium transition-all bg-void/70 text-zinc-400 hover:text-white border border-white/[0.08]';
+      });
+      renderBlogs();
+    }
+
+    function renderBlogs() {
+      const query = (document.getElementById('blog-search').value || '').trim().toLowerCase();
+      const filtered = BLOG_POSTS.filter((post) => {
+        const matchesCat = activeCategory === 'All' || post.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          post.title.toLowerCase().includes(query) ||
+          post.summary.toLowerCase().includes(query) ||
+          post.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const grid = document.getElementById('all-blogs-grid');
+      const empty = document.getElementById('blog-empty-state');
+      const count = document.getElementById('blog-count');
+      const clearBtn = document.getElementById('clear-filters-btn');
+
+      count.textContent = `Showing ${filtered.length} of ${BLOG_POSTS.length} articles`;
+      clearBtn.classList.toggle('hidden', activeCategory === 'All' && !query);
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+      } else {
+        grid.classList.remove('hidden');
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map((post) => buildBlogCardHTML(post)).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function resetBlogFilters() {
+      document.getElementById('blog-search').value = '';
+      setCategory('All');
+    }
+
+    // ===== MODALS, FORMS & TOAST =====
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      closeLoginModal();
+      e.target.reset();
+      showToast('Login preview verified! Dashboard access coming soon.');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      e.target.reset();
+      showToast(`Thanks${name ? ', ' + name : ''}! Your message has been sent.`);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+      lucide.createIcons();
+    }
+
+    // Close modal on Escape key or backdrop click
+    document.getElementById('login-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'login-modal') closeLoginModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLoginModal();
+    });
+
+    // ===== INITIALIZE APP =====
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      switchView('home');
+      switchShowcase('projects');
+      renderFeaturedBlogs();
+      setCategory('All');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
